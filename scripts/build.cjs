@@ -7,7 +7,7 @@ const { execFileSync } = require('node:child_process');
 
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'dist');
-const publicFiles = ['index.html', '404.html', '_headers'];
+const publicFiles = ["index.html","empresa.html","obra.css","obra.js","marca.svg","404.html","_headers"];
 
 execFileSync(process.execPath, ['tests.cjs'], { cwd: root, stdio: 'inherit' });
 
@@ -21,4 +21,4 @@ assert.deepEqual(fs.readdirSync(output).sort(), [...publicFiles].sort());
 for (const file of publicFiles) {
   assert.deepEqual(fs.readFileSync(path.join(output, file)), fs.readFileSync(path.join(root, file)));
 }
-console.log('Obra.do: dist contains only index.html, 404.html and _headers.');
+console.log('Obra.do: dist contains only the approved public files.');

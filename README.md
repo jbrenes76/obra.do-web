@@ -2,7 +2,19 @@
 
 Guía dominicana de construcción en HTML, CSS y JavaScript, sin dependencias ni servidor de aplicación. La lista de trabajo se guarda solo en el navegador; el ejemplo de presupuesto y recepción no envía datos. No coloques expedientes reales ni datos privados en el repositorio.
 
-## Cloudflare Pages desde GitHub
+## Cloudflare Workers desde GitHub
+
+El Worker estático está configurado en `wrangler.jsonc`, con nombre sugerido `obra-do-web` y archivos autorizados en `dist`. En el Worker existente, selecciona el repositorio y la rama `main`. Si el nombre del Worker existente difiere, usa su nombre real con `--name` en el comando de deploy. No se declaran rutas ni dominios personalizados en el repo: se conservan los que hayas configurado en el panel.
+
+| Campo | Valor |
+| --- | --- |
+| Build command | `node scripts/build.cjs` |
+| Deploy command | `npx wrangler deploy` |
+| Directorio raíz | por defecto |
+
+[Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/).
+
+## Alternativa: Cloudflare Pages desde GitHub
 
 Para una instalación nueva se recomienda publicar solo los archivos autorizados en `dist`, no la raíz completa.
 
@@ -24,7 +36,7 @@ Si el proyecto existente usa `exit 0` y salida `.`, seguirá funcionando: los ar
 
 ## Prueba rápida
 
-- `node scripts/build.cjs` desde la raíz genera `dist` con solo `index.html`, `404.html` y `_headers`; GitHub Actions usa el mismo comando.
+- `node scripts/build.cjs` desde la raíz genera `dist` con la portada, la guía de empresa, los recursos del sitio y la 404; GitHub Actions usa el mismo comando.
 - `node tests.cjs` desde la raíz: enlaces internos, persistencia y reinicio, totales, validación y decisiones de recepción.
 - En el sitio publicado, marca una tarea y recarga. El ejemplo inicial muestra RD$100,000 presupuestados, RD$60,000 certificados y RD$45,000 pagados. Prueba los tres estados de la ficha y abre una ruta inexistente: debe mostrarse la página 404.
 - Para una comprobación HTTP, `curl -I "$BASE_URL/"` (200 y `X-Content-Type-Options: nosniff`) y `curl -I "$BASE_URL/no-existe"` (404). Usa la URL asignada a tu despliegue.
