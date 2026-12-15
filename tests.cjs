@@ -16,6 +16,7 @@ const boxes=dataKeys.map(key=>make({checked:false,dataset:{key}}));
 const numbers={planned:100,price:1000,done:63,cert:60,paid:45000};
 for(const [key,valueAsNumber] of Object.entries(numbers))elements[key]=make({valueAsNumber});
 elements.evidence=make({value:'pending'});
+elements['req-choice']=make({value:'prepare'});
 const saved=new Map([['obra-do-checklist-v1',JSON.stringify({[dataKeys[0]]:true})]]);
 const document={
  getElementById(id){assert.ok(ids.includes(id),'Access to missing DOM id '+id);return elements[id]??=make();},
@@ -44,6 +45,26 @@ for(const [value,label] of [['pending','Pendiente'],['fail','No conforme'],['pas
  elements.evidence.listeners.change();
  assert.ok(elements.decision.textContent.startsWith(label));
 }
+const reqFields=['req-owner','req-doc','req-observation','req-action','req-result'];
+const fields=(...values)=>reqFields.forEach((id,i)=>{elements[id].value=values[i];});
+const reqInput=()=>elements['requirement-form'].listeners.input();
+const reqSwitch=value=>{elements['req-choice'].value=value;elements['req-choice'].listeners.change();};
+fields('','','','','conforme');reqInput();
+assert.match(elements['req-status'].textContent,/Aún no listo/);
+fields('Residente','Plano ficticio A-01','Se cotejó la revisión','','conforme');reqInput();
+assert.match(elements['req-status'].textContent,/listo para recomendar/);
+reqSwitch('execute');
+assert.equal(elements['req-doc'].value,'');
+fields('Supervisión','','Sin ficha','Completar ficha','observed');reqInput();
+assert.match(elements['req-status'].textContent,/Observación registrada/);
+reqSwitch('prepare');
+assert.equal(elements['req-doc'].value,'Plano ficticio A-01');
+elements['req-reset'].listeners.click();
+assert.equal(elements['req-doc'].value,'');
+reqSwitch('execute');
+assert.equal(elements['req-action'].value,'Completar ficha');
+assert.equal(JSON.parse(saved.get('obra-do-requisitos-v1')).prepare,undefined);
+assert.equal(elements.progress.textContent,'0 de 18 tareas marcadas');
 assert.match(fromRoot('404.html'),/href="\/#ruta"/);
 assert.match(fromRoot('_headers'),/^\/\*\n {2}X-Content-Type-Options: nosniff/m);
-console.log('Obra.do: anchors, checklist persistence and reset, amounts, validation, and the three reception states passed.');
+console.log('Obra.do: anchors, checklist persistence and reset, amounts, validation, the reception states and requirement workflow passed.');
