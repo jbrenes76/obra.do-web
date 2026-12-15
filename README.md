@@ -8,7 +8,7 @@ El Worker estático está configurado en `wrangler.jsonc`, con nombre sugerido `
 
 | Campo | Valor |
 | --- | --- |
-| Build command | `node scripts/build.cjs` |
+| Build command | dejar en blanco: `wrangler deploy` ejecuta el build del repo |
 | Deploy command | `npx wrangler deploy` |
 | Directorio raíz | por defecto |
 
