@@ -32,13 +32,17 @@ En **Workers & Pages → Create application → Continue to Pages → Import an 
 
 Selecciona **Save and Deploy** (o redeploy del proyecto existente). Visita la URL que Cloudflare muestre en **Deployments**; no des por hecho el subdominio. Tras comprobar el despliegue, **Custom domains → Set up a domain** permite asociar `obra.do` en el proyecto correcto; confirma el estado **Active** antes de darlo por enlazado. No hace falta cambiar DNS para probar la URL de Pages. Los pushes a `main` originan despliegues de producción mientras esté activa la integración.
 
-Si el proyecto existente usa `exit 0` y salida `.`, seguirá funcionando: los archivos públicos permanecen en la raíz. Para migrar manualmente, cambia **Build command** y **Build output directory** juntos a los valores de la tabla y lanza un despliegue; no hace falta crear otro proyecto ni cambiar DNS.
+Las guías, plantillas y el sitemap se generan durante el build: servir la raíz directamente deja fuera esas rutas. Si Pages todavía apunta a la raíz, configura el comando de build y el directorio de salida de la tabla antes de desplegar.
 
 ## Prueba rápida
 
-- `node scripts/build.cjs` desde la raíz genera `dist` con la portada, la guía de empresa, los recursos del sitio y la 404; GitHub Actions usa el mismo comando.
+- `node scripts/build.cjs` desde la raíz genera `dist` con la portada, la guía de empresa, siete guías de obra, recursos descargables, sitemap, brandbook y la 404; GitHub Actions usa el mismo comando.
 - `node tests.cjs` desde la raíz: enlaces internos, persistencia y reinicio, totales, validación y decisiones de recepción.
 - En el sitio publicado, marca una tarea y recarga. El ejemplo inicial muestra RD$100,000 presupuestados, RD$60,000 certificados y RD$45,000 pagados. Prueba los tres estados de la ficha y abre una ruta inexistente: debe mostrarse la página 404.
 - Para una comprobación HTTP, `curl -I "$BASE_URL/"` (200 y `X-Content-Type-Options: nosniff`) y `curl -I "$BASE_URL/no-existe"` (404). Usa la URL asignada a tu despliegue.
 
 [Documentación de HTML estático](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/) · [Integración Git](https://developers.cloudflare.com/pages/get-started/git-integration/) · [Dominios personalizados](https://developers.cloudflare.com/pages/configuration/custom-domains/)
+
+## Mantener la guía
+
+Edita los procedimientos, ejemplos y enlaces oficiales en `scripts/guides.cjs`. Las guías se publican en `/etapas/`; los modelos descargables, en `/recursos/`. El brandbook vive en `/brandbook/`, sin enlace ni entrada en el sitemap. `dist/` es generado y no se versiona.

@@ -22,3 +22,12 @@ for (const file of publicFiles) {
   assert.deepEqual(fs.readFileSync(path.join(output, file)), fs.readFileSync(path.join(root, file)));
 }
 console.log('Obra.do: dist contains only the approved public files.');
+
+const {output: generated}=require('./guides.cjs');
+for(const [file,body] of Object.entries(generated)){
+  const destination=path.join(root,'dist',file);
+  fs.mkdirSync(path.dirname(destination),{recursive:true});
+  fs.writeFileSync(destination,body,'utf8');
+}
+for(const [file,body] of Object.entries(generated))assert.equal(fs.readFileSync(path.join(root,'dist',file),'utf8'),body);
+console.log('Obra.do: generated '+Object.keys(generated).length+' assets for the multipage guide.');

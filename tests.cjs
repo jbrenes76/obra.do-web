@@ -97,3 +97,31 @@ assert.equal(elements.progress.textContent,'0 de 18 tareas marcadas');
 assert.match(fromRoot('obra.css'),/\[data-theme=dark\]/);
 assert.equal(JSON.parse(fromRoot('wrangler.jsonc')).assets.directory,'./dist');
 console.log('Obra.do: people-facing guide, anchors, branding, saved appearance and separate business checklist passed.');
+
+const {output,guides}=require('./scripts/guides.cjs');
+assert.equal(guides.length,7);
+const published=new Set(['index.html','empresa.html','obra.css','obra.js','marca.svg','404.html','_headers',...Object.keys(output)]);
+const routeFile=url=>{const p=url.split('#')[0];return p.endsWith('/')?p.slice(1)+'index.html':p.slice(1)};
+for(const [file,page] of Object.entries(output).filter(([f])=>f.endsWith('.html'))){
+ assert.match(page,/<html lang="es-DO">/);
+ assert.equal([...page.matchAll(/<h1>/g)].length,1);
+ assert.match(page,/href="#contenido"/);
+ assert.match(page,/rel="canonical"/);
+ for(const [,url] of page.matchAll(/(?:href|src)="(\/[^"]*)"/g)){
+   assert.ok(published.has(routeFile(url)),file+' links to missing '+url);
+   const anchor=url.split('#')[1];
+   if(anchor)assert.ok(fromRoot(routeFile(url)).includes('id="'+anchor+'"'),file+' links to missing anchor '+url);
+ }
+}
+for(const g of guides){
+ const page=output['etapas/'+g.slug+'/index.html'];
+ for(const label of ['Qué necesitas','Procedimiento','Antes de avanzar','Fuentes para verificar'])assert.ok(page.includes(label),g.slug+' lacks '+label);
+ assert.equal(g.steps.length,4);
+ assert.ok(output['sitemap.xml'].includes('/etapas/'+g.slug+'/'));
+}
+for(const file of ['matriz-permisos','metrado-cubicacion','observaciones','conciliacion-cierre'])assert.match(output['recursos/'+file+'.csv'],/;.+\r\n.+\r\n$/);
+assert.match(output['brandbook/index.html'],/content="noindex"/);
+assert.ok(!output['sitemap.xml'].includes('brandbook'));
+for(const page of [html,firm,...Object.values(output)])assert.ok(!page.includes('href="/brandbook/'));
+for(const page of [html,firm])assert.match(page,/href="\/etapas\/"/);
+console.log('Obra.do: seven guides, valid navigation, template downloads and unlisted brandbook passed.');
