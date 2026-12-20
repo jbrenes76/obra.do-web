@@ -125,3 +125,36 @@ assert.ok(!output['sitemap.xml'].includes('brandbook'));
 for(const page of [html,firm,...Object.values(output)])assert.ok(!page.includes('href="/brandbook/'));
 for(const page of [html,firm])assert.match(page,/href="\/etapas\/"/);
 console.log('Obra.do: seven guides, valid navigation, template downloads and unlisted brandbook passed.');
+
+{
+
+const permitOutput=require('./scripts/guides.cjs').output;
+const {territories,types,mount}=require('./scripts/permits.cjs');
+const title='Permisos de obra';
+const routeFile=url=>url.slice(1)+'index.html';
+const permitIndex=permitOutput[routeFile('/permisos/')];
+assert.ok(permitIndex.includes(title));
+assert.match(html,/href="\/permisos\/"/);
+assert.match(permitOutput['etapas/permisos/index.html'],/href="\/permisos\/"/);
+const dataKeysForPermits=new Set();
+for(const territory of territories){
+ const route=mount(territory);
+ assert.ok(permitIndex.includes('href="'+route+'"'));
+ for(const [key,t] of Object.entries(types)){
+  const url=route+t.slug+'/';
+  assert.ok(!dataKeysForPermits.has(url));
+  dataKeysForPermits.add(url);
+  const detail=permitOutput[routeFile(url)];
+  assert.ok(permitOutput[routeFile(route)].includes('href="'+url+'"'));
+  assert.ok(detail.includes(territory.m)&&detail.includes(territory.office));
+  assert.ok(detail.includes('permit-checklist')&&detail.includes('https://www.vuc.gob.do/'));
+  assert.ok(detail.includes('No comiences con una certificación municipal solamente.'));
+  assert.ok(detail.includes('https://obra.do'+url));
+  assert.ok(permitOutput['sitemap.xml'].includes('<loc>https://obra.do'+url+'</loc>'));
+  assert.ok(territory[key].refs.length>=2);
+ }
+}
+assert.equal(Object.keys(permitOutput).filter(k=>k.startsWith('permisos/')).length,1+territories.length*3);
+console.log('Obra.do: verificados enlaces, fuentes y rutas de permisos.');
+
+}

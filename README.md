@@ -46,3 +46,7 @@ Las guías, plantillas y el sitemap se generan durante el build: servir la raíz
 ## Mantener la guía
 
 Edita los procedimientos, ejemplos y enlaces oficiales en `scripts/guides.cjs`. Las guías se publican en `/etapas/`; los modelos descargables, en `/recursos/`. El brandbook vive en `/brandbook/`, sin enlace ni entrada en el sitemap. `dist/` es generado y no se versiona.
+
+### Permisos por demarcación
+
+El índice /permisos/ se genera desde scripts/permits.cjs. Agrega fichas por provincia o demarcación, municipio y tipo de obra, sin extender los requisitos de una jurisdicción a otra. Registra la fecha de consulta y el enlace primario de cada ficha; separa requisitos publicados, pasos orientativos y vacíos de información. Confirma montos, plazos y vigencia antes de publicarlos. Las casillas son para consulta o impresión y no se guardan.

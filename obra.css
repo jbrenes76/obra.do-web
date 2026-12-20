@@ -18,3 +18,6 @@ form label input,select{background:var(--field);color:var(--ink);border:1px soli
 .route-cards{margin-bottom:1.6rem}
 .guide-pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:1rem;margin-block:2rem}
 .guide-pager a{display:inline-flex;min-height:44px;align-items:center}
+
+.permit-checklist{list-style:none;padding:0}.permit-checklist li{margin:.45rem 0}.permit-checklist label{display:flex;align-items:flex-start;gap:.75rem;margin:0;padding:.4rem 0;cursor:pointer}.permit-checklist input[type=checkbox]{flex:none;width:1.15rem;height:1.15rem;margin:.2rem 0 0;accent-color:var(--accent)}
+@media print{.permit-back{display:none}.permit-checklist li{break-inside:avoid}.permit-checklist label{padding:.08rem 0}.guide-hero{break-after:avoid}.reading h2{break-after:avoid}}
