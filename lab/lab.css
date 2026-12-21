@@ -1,0 +1,92 @@
+.lab-hero {
+  padding: 1rem clamp(1.35rem, 4vw, 3.25rem);
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  margin-bottom: clamp(1.6rem, 3vw, 2.6rem);
+}
+.lab-hero h1 { font-size: clamp(3.2rem, 6vw, 5rem); margin: 0 0 .23em }
+.lab-hero .lead { margin: 0; max-width: 42ch; line-height: 1.45 }
+.lab-hero .diagram { height: 10.2rem; justify-self: end; max-width: 26rem }
+.lab-experiment {
+  display: grid;
+  grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(1.6rem, 5vw, 4.7rem);
+  align-items: start;
+}
+.lab-title .tag { margin: .15rem 0 .8rem }
+.lab-guide .numbered { margin: 0 0 .4rem }
+.lab-guide .numbered li { padding: .85rem 0 .85rem 3rem }
+.lab-guide .numbered li::before { top: .85rem }
+.lab-guide .numbered p { color: var(--sub); margin-bottom: 0; line-height: 1.48 }
+.lab-guide > a { display: inline-block; font-weight: 680; padding-block: .5rem }
+.lab-tool { grid-column: 2; grid-row: 1 / 3; min-width: 0; container-type: inline-size }
+.prompt-box {
+  --pad: clamp(1rem, 4cqi, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  background: var(--surface);
+  overflow: hidden;
+}
+.prompt-box [hidden] { display: none }
+.prompt-box svg {
+  height: 1.15rem; width: 1.15rem; flex: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round; fill: none;
+}
+.prompt-box :is(label, p) { margin: 0 }
+.prompt-tools, .prompt-title, .prompt-box button, .prompt-actions {
+  display: flex; align-items: center; gap: .6rem;
+}
+.prompt-tools {
+  justify-content: space-between; padding: .5rem var(--pad);
+  background: var(--hero); color: var(--hero-text); min-height: 3.75rem;
+}
+.prompt-title { font-weight: 700 }
+.prompt-title svg { color: var(--signal); stroke-width: 2.4 }
+.prompt-tools button {
+  background: transparent; border: none; font-size: .9rem;
+  color: inherit; padding: .3rem .55rem; margin-right: -.55rem;
+}
+.prompt-tools button:hover { background: #ffffff17 }
+.prompt-tools button:focus-visible { outline-color: var(--signal) }
+.prompt-box textarea {
+  display: block; width: 100%; min-height: 15rem; max-height: 34rem;
+  field-sizing: content; resize: vertical;
+  font: 1rem/1.58 ui-monospace, Consolas, monospace;
+  background: var(--field); color: var(--ink); padding: 1.25rem var(--pad);
+  border: 0; border-radius: 0;
+}
+.prompt-box textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px }
+.prompt-actions { border-top: 1px solid var(--line); padding: 1rem var(--pad) .65rem }
+.prompt-actions label { font-weight: 680; margin-right: auto }
+.prompt-actions select { min-width: 9rem; min-height: 46px; cursor: pointer }
+.prompt-actions .cta { min-height: 46px; padding-inline: 1.3rem }
+.prompt-actions .cta:enabled:hover { box-shadow: inset 0 0 0 2px var(--hero) }
+.prompt-box button:disabled { opacity: .55; cursor: default }
+.prompt-info { padding: 0 var(--pad) 1rem }
+.prompt-info label { cursor: pointer; width: fit-content; color: var(--ink) }
+.prompt-info [data-status]:not(:empty) { margin-top: .35rem; color: var(--accent); font-weight: 680 }
+.prompt-privacy { margin: .8rem 0 0; line-height: 1.45 }
+@media (max-width: 850px) {
+  .lab-experiment { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto }
+  .lab-tool { grid-area: auto; margin-bottom: 1.5rem }
+  .lab-title .tag { margin-bottom: .45rem }
+  .lab-hero .diagram { height: 8rem }
+}
+@media (max-width: 560px) {
+  .lab-hero { grid-template-columns: minmax(0,1fr); padding-block: 1.35rem; margin: .5rem 0 1.2rem }
+  .lab-hero .diagram { position: absolute; top: .75rem; right: 1rem; width: 41%; height: 4.3rem }
+  .lab-hero h1 { margin-bottom: .35em }
+}
+@container (max-width: 380px) {
+  .prompt-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto }
+  .prompt-actions label { grid-column: 1 / -1 }
+  .prompt-actions select { min-width: 0 }
+  .prompt-title { gap: .35rem; font-size: .94rem }
+  .prompt-tools button { gap: .35rem }
+  .prompt-actions .cta { padding-inline: 1rem }
+}
+@media print {
+  .prompt-actions, .prompt-box button, .prompt-info, .prompt-privacy { display: none }
+  .lab-experiment { display: block }
+  .prompt-box { break-inside: avoid }
+}

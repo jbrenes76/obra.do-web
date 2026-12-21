@@ -79,6 +79,7 @@ const two=n=>String(n).padStart(2,'0');
 const refs=keys=>`<ul>${keys.map(key=>`<li>${link(...official[key])}</li>`).join('')}</ul>`;
 const card=(g,i)=>`<a class="lane" href="${stageUrl(g.slug)}"><span class="tag">ETAPA ${two(i+1)}</span><strong>${esc(g.title)}</strong><p>${esc(g.description)}</p><span class="arrow" aria-hidden="true">→</span></a>`;
 const output=require('./permits.cjs').renderPermits({page,hero,esc,link});
+Object.assign(output, require('./lab.cjs').renderLab({page, esc, stageUrl}));
 for(const [i,g] of guides.entries()){
  const prev=i?guides[i-1]:null,next=guides[i+1];
  const trail=`<nav class="crumb" aria-label="Ubicación">${link('Todas las etapas','/etapas/')} <span aria-hidden="true">/</span><span aria-current="page">${esc(g.title)}</span></nav>`;
