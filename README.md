@@ -47,6 +47,12 @@ Las guías, plantillas y el sitemap se generan durante el build: servir la raíz
 
 Edita los procedimientos, ejemplos y enlaces oficiales en `scripts/guides.cjs`. Las guías se publican en `/etapas/`; los modelos descargables, en `/recursos/`. El brandbook vive en `/brandbook/`, sin enlace ni entrada en el sitemap. `dist/` es generado y no se versiona.
 
+### Lab y Brandbook
+
+Reservamos `/brandbook/` para la identidad del sitio y `/lab/` para probar herramientas antes de incorporarlas a las guías. Las dos rutas son públicas, sin enlaces desde la navegación ni entradas en el sitemap y con `noindex`. Usa solo ejemplos que se puedan publicar.
+
+El primer experimento combina el procedimiento de presupuesto con un prompt breve que pide los datos faltantes. Para añadir otro, edita `scripts/lab.cjs` y usa `promptBlock` con un identificador único. El selector de `lab/prompt.js` trabaja con cada bloque de forma independiente. El texto se edita en el navegador y solo se comparte con el destino al abrir el enlace o al pegarlo en el chat. Evita datos sensibles en enlaces y en el portapapeles.
+
 ### Permisos por demarcación
 
 El índice /permisos/ se genera desde scripts/permits.cjs. Agrega fichas por provincia o demarcación, municipio y tipo de obra, sin extender los requisitos de una jurisdicción a otra. Registra la fecha de consulta y el enlace primario de cada ficha; separa requisitos publicados, pasos orientativos y vacíos de información. Confirma montos, plazos y vigencia antes de publicarlos. Las casillas son para consulta o impresión y no se guardan.

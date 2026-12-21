@@ -127,6 +127,44 @@ for(const page of [html,firm])assert.match(page,/href="\/etapas\/"/);
 console.log('Obra.do: seven guides, valid navigation, template downloads and unlisted brandbook passed.');
 
 {
+ const lab=output['lab/index.html'];
+ assert.match(lab,/<meta name="robots" content="noindex">/);
+ assert.match(lab,/<link rel="canonical" href="https:\/\/obra\.do\/lab\/">/);
+ assert.ok(!output['sitemap.xml'].includes('/lab'));
+ for(const page of [html,firm,fromRoot('404.html'),...Object.values(output)]) {
+  assert.doesNotMatch(page,/<a\b[^>]*href="(?:https:\/\/obra\.do)?\/lab(?:[/?#"])/i);
+ }
+ assert.match(lab,/href="\/etapas\/presupuesto\/"/);
+ for(const name of ['Claude','Gemini','ChatGPT']) assert.ok(lab.includes('>'+name+'</option>'));
+ const text=make({value:'RD$ & m² #1\n¿Cotización?'}), ai=make({value:'claude'});
+ const send=make({parentElement:{}}), open=make({setAttribute(){}});
+ const controls={textarea:text,select:ai,input:send,'[data-open]':open,'[data-copy]':make(),
+  '[data-hint]':{},'[data-status]':{},'.prompt-actions':{}};
+ const calls=[];
+ const mockWindow={addEventListener(){},open:(...args)=>calls.push(args)};
+ const mockDocument={querySelectorAll:s=>{
+  assert.equal(s,'[data-prompt]');
+  return [{querySelector:selector=>controls[selector]}];
+ }};
+ vm.runInNewContext(output['lab/prompt.js'],{document:mockDocument,window:mockWindow});
+ assert.equal(calls.length,0);
+ open.listeners.click();
+ assert.deepEqual(calls.pop(),['https://claude.ai/new?q='+encodeURIComponent(text.value),'_blank','noopener,noreferrer']);
+ ai.value='chatgpt'; ai.listeners.change();
+ open.listeners.click();
+ assert.equal(calls.pop()[0],'https://chatgpt.com/?prompt='+encodeURIComponent(text.value));
+ send.checked=true; send.listeners.change();
+ open.listeners.click();
+ assert.equal(calls.pop()[0],'https://chatgpt.com/?q='+encodeURIComponent(text.value));
+ ai.value='gemini'; ai.listeners.change();
+ assert.equal(send.checked,false);
+ assert.match(controls['[data-hint]'].textContent,/Pégalo/);
+ text.value=' '; text.listeners.input();
+ assert.ok(open.disabled && controls['[data-copy]'].disabled);
+ console.log('Obra.do: Lab sin listar, selector de IA y codificación del prompt verificados.');
+}
+
+{
 
 const permitOutput=require('./scripts/guides.cjs').output;
 const {territories,types,mount}=require('./scripts/permits.cjs');
