@@ -193,6 +193,18 @@ for(const territory of territories){
  }
 }
 assert.equal(Object.keys(permitOutput).filter(k=>k.startsWith('permisos/')).length,1+territories.length*3);
+const inapaGuide=permitOutput['etapas/permisos/index.html'];
+const inapaSection=inapaGuide.match(/<section id="proyectos-hidrosanitarios-inapa">[\s\S]*?<\/section>/);
+assert.ok(inapaSection);
+for(const source of ['https://inapa.gob.do/servicios/aprobacion-de-proyectos-hidrosanitarios/','https://inapa.gob.do/transparencia/portal-institucional/proyectos/reglamentos-y-requerimientos-de-proyectos/','https://www.gob.do/servicios/aprobacion-de-proyectos-hidrosanitarios','https://inapa.gob.do/servicios/nuevo-contrato-de-servicio-de-agua-potable/']){
+ assert.ok(inapaSection[0].includes('href="'+source+'"'));
+ assert.ok(permitOutput['recursos/index.html'].includes('href="'+source+'"'));
+}
+assert.match(inapaSection[0],/jurisdicción del INAPA/);
+assert.match(inapaSection[0],/no equivale a la licencia/);
+assert.ok(inapaSection[0].includes('href="/recursos/matriz-permisos.csv"'));
+assert.ok(inapaGuide.includes('id="acometidas-caasd"'));
+console.log('Obra.do: INAPA, cuatro fuentes, separación de trámites y matriz verificados.');
 console.log('Obra.do: verificados enlaces, fuentes y rutas de permisos.');
 
 }
